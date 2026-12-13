@@ -10,6 +10,8 @@ This project solves KenKen puzzles with three different algorithms:
 
 The project has a **Tkinter desktop GUI** ("KenKen Solver"), an experiments script that compares the algorithms, and tests.
 
+For a detailed file-by-file guide, see [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
+
 Puzzles are stored as JSON files in `data/puzzles/` (`4x4_easy.json`, `6x6_medium.json`, `9x9_hard.json`).
 The GUI labels predefined puzzles only as **4×4 / 6×6 / 9×9**.
 The 6x6 puzzle is the example from the course project description.
