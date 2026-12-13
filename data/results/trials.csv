@@ -1,0 +1,22 @@
+algorithm,solved,time_seconds,fitness,puzzle_size,puzzle,reported_solved,seed,nodes,backtracks,constraint_checks,evaluations,generations,restarts,stopped_by,best_fitness,success
+Backtracking,True,0.0029,1.0,4,4x4_easy,True,,16.0,4.0,676.0,,,,solved,1.0,True
+GA,False,1.8363,0.75,4,4x4_easy,False,0.0,,,,20000.0,200.0,13.0,evaluation budget,0.75,False
+GA,True,0.0403,1.0,4,4x4_easy,True,1.0,,,,300.0,3.0,0.0,solved,1.0,True
+GA,True,0.0372,1.0,4,4x4_easy,True,2.0,,,,400.0,4.0,0.0,solved,1.0,True
+Memetic,True,0.0397,1.0,4,4x4_easy,True,0.0,,,,813.0,1.0,0.0,solved,1.0,True
+Memetic,True,0.0461,1.0,4,4x4_easy,True,1.0,,,,862.0,1.0,0.0,solved,1.0,True
+Memetic,True,0.0419,1.0,4,4x4_easy,True,2.0,,,,858.0,1.0,0.0,solved,1.0,True
+Backtracking,True,0.0338,1.0,6,6x6_medium,True,,36.0,41.0,8226.0,,,,solved,1.0,True
+GA,False,15.7966,0.9333,6,6x6_medium,False,0.0,,,,100200.0,334.0,21.0,evaluation budget,0.9333,False
+GA,False,16.5756,0.8778,6,6x6_medium,False,1.0,,,,100200.0,334.0,21.0,evaluation budget,0.8778,False
+GA,True,0.9656,1.0,6,6x6_medium,True,2.0,,,,5400.0,18.0,0.0,solved,1.0,True
+Memetic,True,0.6551,1.0,6,6x6_medium,True,0.0,,,,10789.0,2.0,0.0,solved,1.0,True
+Memetic,True,0.8018,1.0,6,6x6_medium,True,1.0,,,,13015.0,3.0,0.0,solved,1.0,True
+Memetic,True,0.6666,1.0,6,6x6_medium,True,2.0,,,,10489.0,2.0,0.0,solved,1.0,True
+Backtracking,True,10.734,1.0,9,9x9_hard,True,,81.0,5778.0,2277351.0,,,,solved,1.0,True
+GA,False,30.0035,0.7484,9,9x9_hard,False,0.0,,,,99952.0,334.0,18.0,time limit,0.7484,False
+GA,False,30.0149,0.6867,9,9x9_hard,False,1.0,,,,98343.0,328.0,19.0,time limit,0.6867,False
+GA,False,30.0121,0.7361,9,9x9_hard,False,2.0,,,,99750.0,333.0,19.0,time limit,0.7361,False
+Memetic,False,16.6771,0.8817,9,9x9_hard,False,0.0,,,,200078.0,33.0,0.0,evaluation budget,0.8817,False
+Memetic,False,16.4977,0.8668,9,9x9_hard,False,1.0,,,,200064.0,36.0,1.0,evaluation budget,0.8668,False
+Memetic,False,16.3288,0.8544,9,9x9_hard,False,2.0,,,,200088.0,32.0,1.0,evaluation budget,0.8544,False
