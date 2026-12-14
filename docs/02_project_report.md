@@ -206,6 +206,10 @@ search. Backtracking is deterministic, so no seed is used.
 Backtracking will find it. **Weakness:** worst-case exponential time, especially on
 unsolvable or weakly constrained instances.
 
+![Backtracking flow](diagrams/backtracking.svg)
+
+<div class="caption">Figure 1. Backtracking control flow: MRV cell selection, row/column/cage checks, recursion, and undo at dead ends.</div>
+
 ### 3.2 Genetic Algorithm
 
 #### 3.2.1 Encoding
@@ -257,6 +261,10 @@ solution.
 The GA is a heuristic: a high fitness is not a proof, and the search may stop before it
 finds a valid grid.
 
+![GA flow](diagrams/ga.svg)
+
+<div class="caption">Figure 2. GA loop: row-permutation initialisation, fitness evaluation, tournament selection, crossover, guided mutation, elitism, and restarts.</div>
+
 ### 3.3 Memetic Algorithm
 
 #### 3.3.1 Local search design
@@ -292,6 +300,10 @@ as the GA. This combines global exploration with local refinement: it usually re
 valid solutions in fewer generations than the plain GA on small and medium puzzles, but
 it is still not guaranteed to solve the hardest instances within a fixed budget.
 
+![Memetic flow](diagrams/memetic.svg)
+
+<div class="caption">Figure 3. Memetic loop: the GA loop with a hill-climbing local-search step that refines promising children before the next generation.</div>
+
 ### 3.4 Comparison of properties
 
 | Property | Backtracking | GA | Memetic |
@@ -314,7 +326,7 @@ saved.
 
 ![System architecture](diagrams/architecture.svg)
 
-<div class="caption">Figure 1. The puzzle model feeds all three solvers; the metrics layer verifies results before they reach the GUI or the experiment outputs.</div>
+<div class="caption">Figure 4. The puzzle model feeds all three solvers; the metrics layer verifies results before they reach the GUI or the experiment outputs.</div>
 
 ### 4.2 Modules
 
@@ -407,11 +419,11 @@ without repeating the experiment.
 
 ![Average solving time](../data/results/time_comparison.png){: .chart }
 
-<div class="caption">Figure 2. Average solving time by puzzle and algorithm. The 9×9 GA average reaches the 30-second limit; Backtracking finishes in 10.734 seconds.</div>
+<div class="caption">Figure 5. Average solving time by puzzle and algorithm. The 9×9 GA average reaches the 30-second limit; Backtracking finishes in 10.734 seconds.</div>
 
 ![Success rate](../data/results/success_rate.png){: .chart }
 
-<div class="caption">Figure 3. Success rate by puzzle and algorithm. The exact solver is reliable; the heuristics degrade on the 9×9 instance.</div>
+<div class="caption">Figure 6. Success rate by puzzle and algorithm. The exact solver is reliable; the heuristics degrade on the 9×9 instance.</div>
 
 ### 5.4 Observations
 
@@ -445,18 +457,18 @@ strengthen the conclusions.
 
 ### 5.6 Convergence across generations
 
-The solvers record the best fitness after every generation. Figures 4 and 5 show three
+The solvers record the best fitness after every generation. Figures 7 and 8 show three
 seeds per puzzle with the same presets as the saved experiment. The raw traces are in
 `data/results/convergence.csv`; the plotting script is
 `docs/make_convergence_plots.py`.
 
 ![GA convergence](../data/results/convergence_ga.png)
 
-<div class="caption">Figure 4. GA best fitness across generations for seeds 0–2. A flat line means the population stopped improving; a line reaching 1.0 means a verified solution.</div>
+<div class="caption">Figure 7. GA best fitness across generations for seeds 0–2. A flat line means the population stopped improving; a line reaching 1.0 means a verified solution.</div>
 
 ![Memetic convergence](../data/results/convergence_memetic.png)
 
-<div class="caption">Figure 5. Memetic best fitness across generations for seeds 0–2. Local search produces much shorter traces on 4×4 and 6×6.</div>
+<div class="caption">Figure 8. Memetic best fitness across generations for seeds 0–2. Local search produces much shorter traces on 4×4 and 6×6.</div>
 
 The shapes explain the summary:
 
@@ -712,7 +724,7 @@ python docs\make_ablation_6x6.py
 ```
 
 The first command reproduces the summary tables and the time/success charts. The second
-reproduces the generation traces in Figures 4 and 5 (`--plot-only` replots from the saved
+reproduces the generation traces in Figures 7 and 8 (`--plot-only` replots from the saved
 CSV). The third reproduces the 6×6 operator ablation in Table 4.
 
 ### Tests
