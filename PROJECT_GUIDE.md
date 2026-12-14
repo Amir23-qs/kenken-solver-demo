@@ -843,7 +843,7 @@ GUI tests:
 At the time of writing, the full suite reports:
 
 ```text
-375 passed, 1 xfailed
+381 passed, 1 skipped, 1 xfailed
 ```
 
 The `xfailed` test is the documented GA 9×9 limitation. GUI tests skip
