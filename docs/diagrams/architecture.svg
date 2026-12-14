@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="360" viewBox="0 0 940 360">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3864"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="20" y="160" width="170" height="80" rx="12" fill="#F2F5FA" stroke="#1F3864" stroke-width="2"/>
+<text x="105.0" y="195.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Puzzle JSON</text>
+<text x="105.0" y="216.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">data/puzzles/</text>
+<rect x="245" y="160" width="185" height="80" rx="12" fill="#F2F5FA" stroke="#1F3864" stroke-width="2"/>
+<text x="337.5" y="195.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">src/kenken.py</text>
+<text x="337.5" y="216.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">model + validation</text>
+<rect x="490" y="25" width="185" height="70" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="582.5" y="55.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Backtracking</text>
+<text x="582.5" y="76.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">MRV + pruning</text>
+<rect x="490" y="145" width="185" height="70" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="582.5" y="175.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Genetic Algorithm</text>
+<text x="582.5" y="196.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">population search</text>
+<rect x="490" y="265" width="185" height="70" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="582.5" y="295.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Memetic Algorithm</text>
+<text x="582.5" y="316.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">GA + local search</text>
+<rect x="735" y="145" width="185" height="80" rx="12" fill="#E8F5E9" stroke="#1F3864" stroke-width="2"/>
+<text x="827.5" y="180.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">src/metrics.py</text>
+<text x="827.5" y="201.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">verify + measure</text>
+<rect x="735" y="25" width="185" height="70" rx="12" fill="#FFF3E0" stroke="#1F3864" stroke-width="2"/>
+<text x="827.5" y="55.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">src/ui.py</text>
+<text x="827.5" y="76.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">Tkinter GUI</text>
+<rect x="735" y="265" width="185" height="70" rx="12" fill="#FFF3E0" stroke="#1F3864" stroke-width="2"/>
+<text x="827.5" y="295.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">src/experiments.py</text>
+<text x="827.5" y="316.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">CSV / JSON / charts</text>
+<line x1="190" y1="200" x2="245" y2="200" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="465" y1="60" x2="465" y2="300" stroke="#1F3864" stroke-width="2.2"/>
+<line x1="430" y1="200" x2="465" y2="200" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="465" y1="60" x2="490" y2="60" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="465" y1="180" x2="490" y2="180" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="465" y1="300" x2="490" y2="300" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="675" y1="60" x2="710" y2="60" stroke="#1F3864" stroke-width="2.2"/>
+<line x1="675" y1="180" x2="710" y2="180" stroke="#1F3864" stroke-width="2.2"/>
+<line x1="675" y1="300" x2="710" y2="300" stroke="#1F3864" stroke-width="2.2"/>
+<line x1="710" y1="60" x2="710" y2="300" stroke="#1F3864" stroke-width="2.2"/>
+<line x1="710" y1="185" x2="735" y2="185" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="827" y1="145" x2="827" y2="95" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="827" y1="225" x2="827" y2="265" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

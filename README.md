@@ -98,7 +98,7 @@ tests/             # core + Tkinter GUI tests
 
 ## Team members
 
-- Member 1 - name / ID
+- Member 1 - Amir Ashraf / 212400979
 - Member 2 - name / ID
 - Member 3 - name / ID
 - Member 4 - name / ID

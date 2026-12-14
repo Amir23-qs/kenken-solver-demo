@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3864"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="40" y="40" width="220" height="75" rx="12" fill="#F2F5FA" stroke="#1F3864" stroke-width="2"/>
+<text x="150.0" y="72.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Initialise</text>
+<text x="150.0" y="93.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">row permutations</text>
+<rect x="300" y="40" width="230" height="75" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="415.0" y="72.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Evaluate</text>
+<text x="415.0" y="93.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">cages - conflicts</text>
+<rect x="570" y="40" width="230" height="75" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="685.0" y="72.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Select / crossover</text>
+<text x="685.0" y="93.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">tournament parents</text>
+<rect x="840" y="40" width="220" height="75" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="950.0" y="72.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Mutate</text>
+<text x="950.0" y="93.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">domain-preserving</text>
+<rect x="840" y="180" width="220" height="75" rx="12" fill="#FFF3E0" stroke="#1F3864" stroke-width="2"/>
+<text x="950.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Local search</text>
+<text x="950.0" y="233.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">hill climbing</text>
+<rect x="570" y="180" width="230" height="75" rx="12" fill="#EAF2F8" stroke="#1F3864" stroke-width="2"/>
+<text x="685.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Elitism + restart</text>
+<text x="685.0" y="233.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">keep best, refresh half</text>
+<rect x="300" y="180" width="230" height="75" rx="12" fill="#E8F5E9" stroke="#1F3864" stroke-width="2"/>
+<text x="415.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Stop?</text>
+<text x="415.0" y="233.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">solved / budget / time</text>
+<rect x="40" y="180" width="220" height="75" rx="12" fill="#E8F5E9" stroke="#1F3864" stroke-width="2"/>
+<text x="150.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1A1A1A">Best individual</text>
+<text x="150.0" y="233.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5B6573">verified solution</text>
+<line x1="260" y1="77" x2="300" y2="77" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="530" y1="77" x2="570" y2="77" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="800" y1="77" x2="840" y2="77" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="950" y1="115" x2="950" y2="180" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="840" y1="217" x2="800" y2="217" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="570" y1="217" x2="530" y2="217" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="300" y1="217" x2="260" y2="217" stroke="#1F3864" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="470" y="310" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5B6573">Local search refines promising children before the next generation.</text>
+</svg>

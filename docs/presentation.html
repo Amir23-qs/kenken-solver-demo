@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KenKen Puzzle Solver — Presentation</title>
+<style>
+  @page { size: 297mm 167mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; padding: 0; background: #ffffff; color: #1f2937;
+    font-family: "Segoe UI", Arial, sans-serif;
+    counter-reset: slide;
+  }
+  .slide {
+    width: 297mm; height: 166.5mm; padding: 12mm 15mm 13mm 15mm;
+    position: relative; overflow: hidden; background: #ffffff;
+    page-break-after: always; counter-increment: slide;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .slide::before {
+    content: "KenKen Puzzle Solver";
+    position: absolute; left: 15mm; bottom: 5.5mm;
+    font-size: 8.5pt; color: #8a94a6; letter-spacing: .3px;
+  }
+  .slide::after {
+    content: counter(slide);
+    position: absolute; right: 15mm; bottom: 4.5mm;
+    font-size: 9.5pt; font-weight: 700; color: #1F3864;
+  }
+  .slide-head { border-bottom: 1.4pt solid #d9e2f3; padding-bottom: 3.5mm; margin-bottom: 6mm; }
+  .kicker {
+    color: #2E7D7B; font-size: 8.5pt; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.8pt; margin-bottom: 1.5mm;
+  }
+  h1 { font-size: 42pt; line-height: 1.04; margin: 0; color: #ffffff; letter-spacing: -.5px; }
+  h2 { font-size: 25pt; line-height: 1.12; margin: 0; color: #1F3864; letter-spacing: -.2px; }
+  h3 { font-size: 14pt; color: #1F3864; margin: 0 0 2mm 0; }
+  p { font-size: 13.5pt; line-height: 1.45; margin: 0 0 3mm 0; }
+  ul { margin: 0; padding-left: 5.5mm; }
+  li { font-size: 13.5pt; line-height: 1.45; margin-bottom: 2.2mm; }
+  strong { color: #111827; }
+  .muted { color: #667085; }
+  .accent { color: #2E7D7B; }
+  .navy { color: #1F3864; }
+  .small { font-size: 10.5pt; line-height: 1.4; }
+  .tiny { font-size: 9pt; line-height: 1.35; }
+  .center { text-align: center; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+  .cols-60-40 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 9mm; }
+  .cols-40-60 { display: grid; grid-template-columns: 1fr 1.55fr; gap: 9mm; }
+  .cols-chart { display: grid; grid-template-columns: 1.12fr 1fr; gap: 9mm; }
+  .card {
+    background: #f5f8fc; border-left: 3.5pt solid #2E7D7B;
+    border-radius: 2mm; padding: 4.5mm 5mm; margin-bottom: 4mm;
+  }
+  .card.navy-card { border-left-color: #1F3864; background: #f2f5fa; }
+  .card.warn { border-left-color: #d99a1e; background: #fff8e8; }
+  .card h3 { font-size: 12.5pt; margin-bottom: 1.5mm; }
+  .card p, .card li { font-size: 11.5pt; line-height: 1.4; }
+  .card ul { padding-left: 4.5mm; }
+  .compact .card { padding: 3mm 4.5mm; margin-bottom: 2.4mm; }
+  .compact .card h3 { margin-bottom: 1mm; }
+  .compact .card p { font-size: 10.8pt; line-height: 1.35; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .stat {
+    background: #1F3864; color: #ffffff; border-radius: 2.5mm;
+    padding: 3.8mm 4.2mm; min-height: 22mm;
+  }
+  .stat.teal { background: #2E7D7B; }
+  .stat.light { background: #eef3fa; color: #1F3864; }
+  .stat-value { font-size: 19pt; font-weight: 700; line-height: 1.1; }
+  .stat-label { font-size: 8.5pt; line-height: 1.25; margin-top: 1.2mm; opacity: .9; }
+  .stat.light .stat-label { color: #4b5563; opacity: 1; }
+  table.deck-table {
+    width: 100%; border-collapse: collapse; font-size: 11.5pt; line-height: 1.3;
+    margin: 1mm 0 3mm 0;
+  }
+  table.deck-table th {
+    background: #1F3864; color: #ffffff; text-align: left;
+    padding: 2.4mm 3mm; font-weight: 600; border: 1px solid #1F3864;
+  }
+  table.deck-table td {
+    padding: 2.2mm 3mm; border: 1px solid #dbe3ee; vertical-align: top;
+  }
+  table.deck-table tbody tr:nth-child(even) { background: #f7f9fc; }
+  table.deck-table .num { text-align: right; white-space: nowrap; }
+  .formula {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3pt solid #2E7D7B;
+    border-radius: 2mm; padding: 3.5mm 4.5mm;
+    font-family: Consolas, "Courier New", monospace; font-size: 11pt; line-height: 1.45;
+    white-space: pre-wrap;
+  }
+  .diagram-wide { display: block; width: 100%; max-height: 100mm; margin: 0 auto; }
+  .diagram-flow { display: block; width: 100%; max-height: 74mm; margin: 0 auto; }
+  .diagram-side { display: block; width: 100%; max-height: 92mm; margin: 0 auto; }
+  .chart { display: block; width: 118mm; height: auto; margin: 0 auto; }
+  .chart-side { display: block; width: 100%; max-height: 105mm; margin: 0 auto; }
+  .caption { font-size: 9pt; color: #667085; text-align: center; margin-top: 1.5mm; }
+  .callout {
+    background: #fff8e8; border-left: 3.5pt solid #d99a1e;
+    padding: 3.5mm 4.5mm; border-radius: 2mm;
+    font-size: 11.5pt; line-height: 1.4;
+  }
+  .callout.teal { background: #eef8f7; border-left-color: #2E7D7B; }
+  .callout.navy { background: #eef3fa; border-left-color: #1F3864; }
+  .badge {
+    display: inline-block; background: #2E7D7B; color: #ffffff;
+    border-radius: 8mm; padding: 1.2mm 3.5mm; font-size: 9pt; font-weight: 700;
+    letter-spacing: .3px; margin-bottom: 2mm;
+  }
+  .badge.navy { background: #1F3864; }
+  .badge.warn { background: #d99a1e; }
+  .number-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .number-box {
+    background: #f2f5fa; border: 1px solid #d9e2f3; border-radius: 2mm;
+    padding: 3.5mm; text-align: center;
+  }
+  .number-box .n { font-size: 22pt; font-weight: 700; color: #1F3864; line-height: 1; }
+  .number-box .l { font-size: 8.5pt; color: #667085; margin-top: 1.5mm; }
+
+  /* Title slide */
+  .title-slide {
+    background: #1F3864; color: #ffffff; padding: 18mm 18mm 15mm 18mm;
+    display: flex; align-items: center; justify-content: space-between; gap: 12mm;
+  }
+  .title-slide::before { color: rgba(255,255,255,.55); left: 18mm; bottom: 8mm; }
+  .title-slide::after { color: rgba(255,255,255,.7); right: 18mm; bottom: 7mm; }
+  .title-left { max-width: 175mm; }
+  .title-slide .kicker { color: #9fd8d6; font-size: 9.5pt; }
+  .title-slide h1 { font-size: 46pt; margin: 3mm 0 4mm 0; }
+  .title-slide .subtitle {
+    font-size: 20pt; line-height: 1.3; color: #dbe7f7; max-width: 165mm;
+  }
+  .title-rule { width: 42mm; height: 2.6mm; background: #2E7D7B; margin: 8mm 0 9mm 0; }
+  .title-meta { font-size: 11pt; line-height: 1.6; color: #b9c9e2; }
+  .title-meta strong { color: #ffffff; }
+  .hero-wrap { width: 82mm; flex: 0 0 82mm; }
+  .mini-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 2.2pt solid #ffffff; border-radius: 3mm; overflow: hidden;
+    box-shadow: 0 6mm 18mm rgba(0,0,0,.18);
+    background: rgba(255,255,255,.04);
+  }
+  .mini-grid span {
+    display: flex; align-items: center; justify-content: center;
+    height: 17mm; font-size: 15pt; font-weight: 700; color: #ffffff;
+    border: .5pt solid rgba(255,255,255,.22);
+  }
+  .mini-grid span.t { color: #9fd8d6; }
+  .mini-caption {
+    color: #b9c9e2; font-size: 8.5pt; text-align: center; margin-top: 3mm;
+    letter-spacing: .4px; text-transform: uppercase;
+  }
+  .thanks-slide {
+    background: #1F3864; color: #ffffff; padding: 18mm;
+  }
+  .thanks-slide::before { color: rgba(255,255,255,.55); left: 18mm; bottom: 7mm; }
+  .thanks-slide::after { color: rgba(255,255,255,.7); right: 18mm; bottom: 6mm; }
+  .thanks-slide h2 { color: #ffffff; font-size: 32pt; margin-bottom: 4mm; }
+  .thanks-slide p { color: #dbe7f7; font-size: 14pt; }
+  .thanks-slide .formula {
+    background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2);
+    color: #eaf2ff; font-size: 10.5pt;
+  }
+  .thanks-slide .muted { color: #9fb3d1; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title-slide">
+  <div class="title-left">
+    <div class="kicker">Course Project · Artificial Intelligence</div>
+    <h1>KenKen Puzzle Solver</h1>
+    <div class="subtitle">A comparative study of Backtracking, Genetic, and Memetic Algorithms</div>
+    <div class="title-rule"></div>
+    <div class="title-meta">
+      <strong>Amir Ashraf</strong> · [Team members]<br>
+      [Course Code] · [Instructor] · December 2026
+    </div>
+  </div>
+  <div class="hero-wrap">
+    <div class="mini-grid" aria-hidden="true">
+      <span>1</span><span class="t">2</span><span>3</span><span class="t">4</span>
+      <span class="t">3</span><span>4</span><span class="t">1</span><span>2</span>
+      <span>2</span><span class="t">1</span><span>4</span><span class="t">3</span>
+      <span class="t">4</span><span>3</span><span class="t">2</span><span>1</span>
+    </div>
+    <div class="mini-caption">Latin square + arithmetic cages</div>
+  </div>
+</section>
+
+<!-- 2. Why KenKen -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Motivation</div>
+    <h2>Why KenKen?</h2>
+  </div>
+  <div class="cols-60-40">
+    <div>
+      <p>KenKen is a logic puzzle with <strong>two kinds of constraints</strong> that must hold at the same time:</p>
+      <ul>
+        <li><strong>Latin-square rules:</strong> every row and every column contains 1..N exactly once.</li>
+        <li><strong>Arithmetic cages:</strong> each connected region must produce its target under <strong>+</strong>, <strong>−</strong>, <strong>×</strong>, or <strong>÷</strong>.</li>
+        <li>Cages can cross rows and columns, and digits may repeat inside a cage if the row/column rules allow it.</li>
+      </ul>
+      <div class="callout teal" style="margin-top:4mm">
+        The project asks three questions: can we solve it, can we show the search, and can we compare exact and heuristic methods fairly?
+      </div>
+    </div>
+    <div>
+      <div class="card navy-card">
+        <h3>Rows</h3>
+        <p>Each digit 1..N appears once.</p>
+      </div>
+      <div class="card">
+        <h3>Columns</h3>
+        <p>Each digit 1..N appears once.</p>
+      </div>
+      <div class="card warn">
+        <h3>Cages</h3>
+        <p>The digits combine to the target with the given operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Problem definition -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Problem definition</div>
+    <h2>KenKen as a constraint satisfaction problem</h2>
+  </div>
+  <div class="number-row" style="margin-bottom:6mm">
+    <div class="number-box"><div class="n">N²</div><div class="l">variables, one per cell</div></div>
+    <div class="number-box"><div class="n">1..N</div><div class="l">domain of each cell</div></div>
+    <div class="number-box"><div class="n">2N</div><div class="l">all-different constraints</div></div>
+    <div class="number-box"><div class="n">M</div><div class="l">arithmetic cage constraints</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Input format</h3>
+      <div class="formula">{
+  "size": 4,
+  "cages": [
+    {"cells": [[0,0],[0,1]], "operation": "+", "target": 3},
+    {"cells": [[0,2]], "operation": "=", "target": 3}
+  ]
+}</div>
+      <p class="small muted" style="margin-top:2mm">A real puzzle must cover every cell exactly once.</p>
+    </div>
+    <div>
+      <h3>Two different questions</h3>
+      <div class="card">
+        <p><strong>Structural validity:</strong> is the JSON well formed, are cages connected, and does every cell belong to exactly one cage?</p>
+      </div>
+      <div class="card warn">
+        <p><strong>Mathematical solvability:</strong> does a grid exist that satisfies every row, column, and cage? A structurally valid puzzle can still have no solution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Three solvers -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Approach</div>
+    <h2>Three solvers, three failure modes</h2>
+  </div>
+  <table class="deck-table">
+    <thead>
+      <tr><th>Property</th><th>Backtracking</th><th>Genetic Algorithm</th><th>Memetic Algorithm</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Search type</td><td>Exact, depth-first</td><td>Evolutionary heuristic</td><td>Evolution + local search</td></tr>
+      <tr><td>Solution guarantee</td><td>Yes, given enough time</td><td>No</td><td>No</td></tr>
+      <tr><td>Uses a seed</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Main effort metric</td><td>Nodes, backtracks, checks</td><td>Fitness evaluations</td><td>Evaluations + local moves</td></tr>
+      <tr><td>Strength</td><td>Reliability</td><td>Population exploration</td><td>Exploitation of good candidates</td></tr>
+      <tr><td>Weakness</td><td>Exponential worst case</td><td>Plateaus, seed sensitivity</td><td>Extra local-search cost</td></tr>
+    </tbody>
+  </table>
+  <div class="callout navy">
+    The comparison is about <strong>reliability and cost</strong>, not a single winner. The algorithms do not even use the same effort metric.
+  </div>
+</section>
+
+<!-- 5. Backtracking -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Algorithm 1</div>
+    <h2>Backtracking with Minimum Remaining Values</h2>
+  </div>
+  <div class="cols-60-40">
+    <div>
+      <img class="diagram-side" src="diagrams/backtracking.svg" alt="Backtracking flow diagram">
+      <div class="caption">Choose the most constrained cell; prune partial cages; undo dead ends.</div>
+    </div>
+    <div>
+      <div class="stat-grid" style="margin-bottom:4mm">
+        <div class="stat teal"><div class="stat-value">10.734 s</div><div class="stat-label">9×9 solve time</div></div>
+        <div class="stat"><div class="stat-value">81</div><div class="stat-label">nodes explored</div></div>
+        <div class="stat light"><div class="stat-value">5,778</div><div class="stat-label">backtracks</div></div>
+        <div class="stat light"><div class="stat-value">2,277,351</div><div class="stat-label">constraint checks</div></div>
+      </div>
+      <div class="callout teal">
+        Few nodes does <strong>not</strong> mean cheap work: MRV and cage bounds make each node expensive but highly informative.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GA -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Algorithm 2</div>
+    <h2>Genetic Algorithm</h2>
+  </div>
+  <img class="diagram-flow" style="max-height:58mm" src="diagrams/ga.svg" alt="Genetic algorithm flow diagram">
+  <div class="cols" style="margin-top:4mm">
+    <div class="card">
+      <h3>Representation and fitness</h3>
+      <p>Each individual is a list of rows; every row is a permutation of 1..N. Fitness rewards satisfied cages and penalises column duplicates:</p>
+      <div class="formula" style="font-size:9.5pt">satisfied cages / total cages
+− column duplicates / (N × N)</div>
+    </div>
+    <div class="card warn">
+      <h3>Why it can fail</h3>
+      <p>Selection, crossover, and guided mutation explore well, but the search can plateau at a high-fitness grid that still has a column conflict or an unsatisfied cage. A high fitness is <strong>not a proof</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Memetic -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Algorithm 3</div>
+    <h2>Memetic Algorithm</h2>
+  </div>
+  <img class="diagram-flow" src="diagrams/memetic.svg" alt="Memetic algorithm flow diagram">
+  <div class="cols" style="margin-top:4mm">
+    <div class="card">
+      <h3>Local search</h3>
+      <p>After crossover and mutation, hill climbing examines conflicted rows and applies the best domain-preserving swap. It stops at a local optimum or a step limit.</p>
+    </div>
+    <div class="card navy-card">
+      <h3>Saved results</h3>
+      <p><strong>4×4:</strong> 3/3 solved · 0.0426 s average<br>
+      <strong>6×6:</strong> 3/3 solved · 0.7078 s average<br>
+      <strong>9×9:</strong> 0/3 solved · 0.8676 average best fitness</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Architecture -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Implementation</div>
+    <h2>One model, three solvers, one verification layer</h2>
+  </div>
+  <img class="diagram-wide" style="max-height:92mm" src="diagrams/architecture.svg" alt="System architecture diagram">
+  <div class="callout navy" style="margin-top:2mm">
+    <strong>Shared model:</strong> one puzzle/validation layer feeds all three solvers. <strong>One verification layer:</strong> the GUI and the experiment runner both call the same metrics backend.
+  </div>
+</section>
+
+<!-- 9. Verification -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Trust</div>
+    <h2>Verification: fitness is not proof</h2>
+  </div>
+  <div class="cols compact">
+    <div>
+      <div class="card">
+        <h3>1. Run the solver</h3>
+        <p>The solver returns a grid and its own claim of success.</p>
+      </div>
+      <div class="card">
+        <h3>2. Copy and reset</h3>
+        <p><code>run_with_metrics()</code> isolates the puzzle and result.</p>
+      </div>
+      <div class="card">
+        <h3>3. Check independently</h3>
+        <p><code>KenKenPuzzle.is_solution()</code> verifies dimensions, rows, columns, and every cage.</p>
+      </div>
+      <div class="card warn">
+        <h3>4. Accept or reject</h3>
+        <p>Only a passing grid is counted as solved. A failed heuristic run is a <strong>best attempt</strong>, not a solution.</p>
+      </div>
+    </div>
+    <div>
+      <div class="stat" style="margin-bottom:4mm">
+        <div class="stat-value">0</div>
+        <div class="stat-label">reported_but_invalid cases in the saved summary</div>
+      </div>
+      <div class="callout teal">
+        The GUI labels failed heuristic runs as “best attempt, not a solution.” This is the most important design decision in the project.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Experimental setup -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Method</div>
+    <h2>Experimental setup</h2>
+  </div>
+  <div class="cols-60-40">
+    <div>
+      <table class="deck-table">
+        <tbody>
+          <tr><td><strong>Puzzles</strong></td><td>4×4 easy · 6×6 medium · 9×9 hard</td></tr>
+          <tr><td><strong>GA / Memetic trials</strong></td><td>3 per puzzle, seeds 0–2</td></tr>
+          <tr><td><strong>Backtracking</strong></td><td>1 deterministic run per puzzle</td></tr>
+          <tr><td><strong>Time limit</strong></td><td>30 seconds</td></tr>
+          <tr><td><strong>Evaluation budgets</strong></td><td>20k / 100k / 200k</td></tr>
+          <tr><td><strong>Environment</strong></td><td>Windows 11 · Python 3.14.3 · pandas 3.1.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card warn">
+        <h3>Caution</h3>
+        <p>Three trials on one machine produce wide confidence intervals. The results show a clear reliability pattern, not a definitive benchmark.</p>
+      </div>
+      <div class="card">
+        <h3>Fairness</h3>
+        <p>GA and Memetic receive the same budgets and limits. Backtracking does not use fitness evaluations, so nodes and checks are reported separately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Results: time -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Results · 1</div>
+    <h2>Time: exact search wins on 9×9</h2>
+  </div>
+  <div class="cols-chart">
+    <div>
+      <img class="chart-side" src="../data/results/time_comparison.png" alt="Average solving time by puzzle and algorithm">
+      <div class="caption">Average solving time (seconds). The GA reaches the 30-second limit on 9×9.</div>
+    </div>
+    <div>
+      <table class="deck-table">
+        <thead><tr><th>Puzzle</th><th class="num">Backtracking</th><th class="num">GA</th><th class="num">Memetic</th></tr></thead>
+        <tbody>
+          <tr><td>4×4</td><td class="num">0.0029 s</td><td class="num">0.6379 s</td><td class="num">0.0426 s</td></tr>
+          <tr><td>6×6</td><td class="num">0.0338 s</td><td class="num">11.1126 s</td><td class="num">0.7078 s</td></tr>
+          <tr><td>9×9</td><td class="num">10.7340 s</td><td class="num">30.0102 s</td><td class="num">16.5012 s</td></tr>
+        </tbody>
+      </table>
+      <div class="callout teal">
+        Memetic is much faster than GA on 6×6 and 9×9. Backtracking is the only method that solves 9×9 within the saved run.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Results: success -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Results · 2</div>
+    <h2>Success: heuristics degrade as the grid grows</h2>
+  </div>
+  <div class="cols-chart">
+    <div>
+      <img class="chart-side" src="../data/results/success_rate.png" alt="Success rate by puzzle and algorithm">
+      <div class="caption">Independently verified success rate. Three GA/MA trials per puzzle.</div>
+    </div>
+    <div>
+      <table class="deck-table">
+        <thead><tr><th>Puzzle</th><th>Backtracking</th><th>GA</th><th>Memetic</th></tr></thead>
+        <tbody>
+          <tr><td>4×4</td><td>1/1</td><td>2/3</td><td>3/3</td></tr>
+          <tr><td>6×6</td><td>1/1</td><td>1/3</td><td>3/3</td></tr>
+          <tr><td>9×9</td><td>1/1</td><td>0/3</td><td>0/3</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        The GA's 9×9 average best fitness is 0.7237, but fitness is not a solution. The verification layer rejects every non-grid.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Discussion -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Discussion</div>
+    <h2>What the results mean — and what they do not</h2>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="card">
+        <h3>Findings</h3>
+        <ul>
+          <li>Backtracking is the reliable method on all three puzzles.</li>
+          <li>Memetic is the strongest heuristic on 4×4 and 6×6.</li>
+          <li>GA is the least reliable on larger grids.</li>
+          <li>Independent verification prevents false success claims.</li>
+        </ul>
+      </div>
+      <div class="card navy-card">
+        <h3>Why</h3>
+        <ul>
+          <li>MRV and cage pruning eliminate impossible branches.</li>
+          <li>GA can plateau without local repair.</li>
+          <li>Local search helps, but the 9×9 landscape is harder.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card warn">
+        <h3>Limitations</h3>
+        <ul>
+          <li>Only 3 GA/MA trials per puzzle.</li>
+          <li>One development machine.</li>
+          <li>GUI startup imports pandas and matplotlib.</li>
+          <li>No full AC-3 propagation.</li>
+          <li>README references MIT but no LICENSE file exists.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        Do not generalise the timings to every machine or the success rates to every puzzle distribution.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Conclusion -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="kicker">Conclusion</div>
+    <h2>Delivered, learned, next</h2>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h3>Delivered</h3>
+      <ul>
+        <li>Backtracking, GA, and Memetic solvers.</li>
+        <li>Tkinter GUI, custom puzzle editor, live solving.</li>
+        <li>Independent verification and metrics.</li>
+        <li>Reproducible experiments and saved results.</li>
+        <li>Automated test suite and documentation.</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h3>Lesson</h3>
+      <p style="font-size:16pt; line-height:1.35; color:#1F3864"><strong>A solver is only useful when its results are verified.</strong></p>
+      <p>Exact and heuristic methods have different failure modes; honest reporting makes the comparison meaningful.</p>
+    </div>
+  </div>
+  <div class="card navy-card" style="margin-top:4mm">
+    <h3>Future work</h3>
+    <p>AC-3 / stronger propagation · adaptive parameters · parallel evaluation · lazy imports · more trials on multiple machines · ILP / CP-SAT / SMT comparison · license and packaging.</p>
+  </div>
+</section>
+
+<!-- 15. Demo / thanks -->
+<section class="slide thanks-slide">
+  <div style="max-width:230mm">
+    <div class="kicker">Demo · Questions</div>
+    <h2>Run it, verify it, compare it</h2>
+    <p>Live GUI demo or fallback CLI. The saved results and PDFs tell the same story.</p>
+    <div class="formula" style="margin:6mm 0 7mm 0">python main.py
+python main.py --cli --puzzle 4x4_easy --algo backtracking
+python main.py --cli --puzzle 6x6_medium --algo memetic --verbose</div>
+    <p><strong>Repository:</strong> github.com/Amir23-qs/kenken-solver-demo<br>
+    <strong>Guide:</strong> PROJECT_GUIDE.md · <strong>Report:</strong> 02_Project_Report.pdf</p>
+    <div style="margin-top:10mm; font-size:28pt; font-weight:700; color:#9fd8d6">Thank you.</div>
+  </div>
+</section>
+
+</body>
+</html>
